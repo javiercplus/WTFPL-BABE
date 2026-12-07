@@ -1,5 +1,8 @@
 
 #                   WTFPL-BABE PUBLIC LICENSE (v1.0)
+<a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE.txt">
+  <img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe.png" alt="License: WTFPL-BABE" height="28">
+</a>
 
 Derived from the WTFPL (Do What The Fuck You Want To Public License),
 modified by JavierC (javiercplus) <franckey@javierc.online> (2026).
