@@ -2,7 +2,7 @@
 
 
 
-<a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE.txt">
+<a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt">
 
   <img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png" alt="License: WTFPL-BABE" height="28">
 
@@ -71,12 +71,12 @@ Add this to your `README.md` to show off your license:
 
 ```markdown
 
-[![License: WTFPL-BABE](https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png)](https://dl.javierc.online/wtfpl-babe/WTFPL-BABE.txt)
+[![License: WTFPL-BABE](https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png)](https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt)
 
 ```
 or 
 ```
-<a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE.txt">
+<a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt">
   <img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png" alt="License: WTFPL-BABE" height="28">
 </a>
 ```
