@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTFPL-BABE Public License (v1.0)</title>
+<style>
+/* ============================================================
+   98.css — trimmed, with all inline SVG icons embedded
+   ============================================================ */
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("https://unpkg.com/98.css@0.1.20/dist/fonts/converted/ms_sans_serif.woff2") format("woff2"),
+       url("https://unpkg.com/98.css@0.1.20/dist/fonts/converted/ms_sans_serif.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("https://unpkg.com/98.css@0.1.20/dist/fonts/converted/ms_sans_serif_bold.woff2") format("woff2"),
+       url("https://unpkg.com/98.css@0.1.20/dist/fonts/converted/ms_sans_serif_bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Color */
+  --text-color: #222222;
+  --surface: #c0c0c0;
+  --button-highlight: #ffffff;
+  --button-face: #dfdfdf;
+  --button-shadow: #808080;
+  --window-frame: #0a0a0a;
+  --dialog-blue: #000080;
+  --dialog-blue-light: #1084d0;
+  --link-blue: #0000ff;
+
+  /* Spacing */
+  --element-spacing: 8px;
+  --grouped-element-spacing: 6px;
+  --radio-width: 12px;
+  --radio-label-spacing: 6px;
+  --checkbox-width: 13px;
+
+  --radio-total-width-precalc: 18px;
+  --radio-total-width: 18px;
+  --radio-dot-width: 4px;
+  --radio-dot-top: 4px;
+  --radio-dot-left: -14px;
+
+  --checkbox-total-width-precalc: 19px;
+  --checkbox-total-width: 19px;
+  --checkmark-width: 7px;
+  --checkmark-left: 3px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-raised-outer: inset -1px -1px var(--window-frame), inset 1px 1px var(--button-highlight);
+  --border-raised-inner: inset -2px -2px var(--button-shadow), inset 2px 2px var(--button-face);
+  --border-sunken-outer: inset -1px -1px var(--button-highlight), inset 1px 1px var(--window-frame);
+  --border-sunken-inner: inset -2px -2px var(--button-face), inset 2px 2px var(--button-shadow);
+  --border-window-outer: inset -1px -1px var(--window-frame), inset 1px 1px var(--button-face);
+  --border-window-inner: inset -2px -2px var(--button-shadow), inset 2px 2px var(--button-highlight);
+  --border-field: inset -1px -1px var(--button-highlight), inset 1px 1px var(--button-shadow),
+                  inset -2px -2px var(--button-face), inset 2px 2px var(--window-frame);
+  --border-status-field: inset -1px -1px var(--button-face), inset 1px 1px var(--button-shadow);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--text-color);
+  background: #008080;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.06) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 72%, rgba(0,0,0,.07) 0 2px, transparent 3px);
+  background-size: 64px 64px, 88px 88px;
+}
+
+button, label, input, legend, textarea, select, option, table,
+.window, .title-bar, .menu-bar, .btn, .hero h1, .status-bar {
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  -webkit-font-smoothing: none;
+  font-size: 11px;
+}
+
+/* ---------- Buttons ---------- */
+button,
+input[type="submit"],
+input[type="reset"] {
+  box-sizing: border-box;
+  border: none;
+  color: transparent;
+  text-shadow: 0 0 var(--text-color);
+  background: var(--surface);
+  box-shadow: var(--border-raised-outer), var(--border-raised-inner);
+  border-radius: 0;
+  min-width: 75px;
+  min-height: 23px;
+  padding: 0 12px;
+}
+button:not(:disabled):active {
+  box-shadow: var(--border-sunken-outer), var(--border-sunken-inner);
+  text-shadow: 1px 1px var(--text-color);
+}
+button:focus {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+button::-moz-focus-inner { border: 0; }
+
+/* ---------- Window ---------- */
+.window {
+  box-shadow: var(--border-window-outer), var(--border-window-inner);
+  background: var(--surface);
+  padding: 3px;
+}
+.window-body { margin: var(--element-spacing); }
+
+.title-bar {
+  background: linear-gradient(90deg, var(--dialog-blue), var(--dialog-blue-light));
+  padding: 3px 2px 3px 3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title-bar-text {
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0;
+  margin-right: 24px;
+}
+.title-bar-controls { display: flex; }
+.title-bar-controls button {
+  padding: 0;
+  display: block;
+  min-width: 16px;
+  min-height: 14px;
+}
+.title-bar-controls button:active { padding: 0; }
+.title-bar-controls button:focus { outline: none; }
+
+.title-bar-controls button[aria-label="Minimize"] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='2'%3E%3Crect width='6' height='2' fill='%23000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom 3px left 4px;
+}
+.title-bar-controls button[aria-label="Maximize"] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath fill-rule='evenodd' d='M0 0h9v9H0zM1 1h7v7H1z' fill='%23000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: top 2px left 3px;
+}
+.title-bar-controls button[aria-label="Close"] {
+  margin-left: 2px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Cpath d='M0 0h2v1h1v1h2V1h1V0h2v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-2V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z' fill='%23000'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: top 3px left 4px;
+}
+
+/* ---------- Menu bar (custom, 98-flavoured) ---------- */
+.menu-bar {
+  display: flex;
+  background: var(--surface);
+  padding: 1px 0 2px;
+  border-bottom: 1px solid var(--button-shadow);
+  box-shadow: 0 1px 0 var(--button-highlight);
+}
+.menu-bar span {
+  padding: 2px 8px;
+  cursor: default;
+  user-select: none;
+}
+.menu-bar span::first-letter { text-decoration: underline; }
+.menu-bar span:hover { background: var(--dialog-blue); color: #ffffff; }
+.menu-bar span:hover::first-letter { text-decoration: underline; }
+
+/* ---------- Status bar ---------- */
+.status-bar { margin: 0 1px; display: flex; gap: 1px; }
+.status-bar-field {
+  box-shadow: var(--border-status-field);
+  flex-grow: 1;
+  padding: 2px 3px;
+  margin: 0;
+  font-size: 11px;
+}
+
+/* ---------- Fieldsets ---------- */
+fieldset {
+  border: 1px solid var(--button-shadow);
+  border-right-color: var(--button-highlight);
+  border-bottom-color: var(--button-highlight);
+  padding: 12px;
+  padding-block-start: 8px;
+  margin: 0 0 14px;
+}
+fieldset:last-of-type { margin-bottom: 0; }
+legend { background: var(--surface); padding: 0 4px; font-weight: bold; }
+
+/* ---------- Rows ---------- */
+.field-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--grouped-element-spacing); }
+
+/* ---------- Links ---------- */
+a { color: var(--link-blue); }
+a:focus { outline: 1px dotted var(--link-blue); }
+
+/* ---------- Button-styled link ---------- */
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: none;
+  color: var(--text-color);
+  text-decoration: none;
+  background: var(--surface);
+  box-shadow: var(--border-raised-outer), var(--border-raised-inner);
+  min-width: 75px;
+  min-height: 23px;
+  padding: 0 12px;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  -webkit-font-smoothing: none;
+  cursor: default;
+}
+a.btn:active {
+  box-shadow: var(--border-sunken-outer), var(--border-sunken-inner);
+  padding: 1px 11px 0 13px;
+}
+a.btn:focus { outline: 1px dotted #000000; outline-offset: -4px; }
+
+/* ---------- Code ---------- */
+pre {
+  display: block;
+  background: var(--button-highlight);
+  box-shadow: var(--border-field);
+  padding: 10px 8px;
+  margin: 8px 0 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.45;
+}
+code, code * { font-family: "Lucida Console", Consolas, monospace; font-size: 11px; }
+p code { background: #b8b8b8; padding: 0 2px; }
+
+/* ============================================================
+   Page specific
+   ============================================================ */
+.desktop {
+  min-height: 100vh;
+  padding: 26px 12px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.desktop > .window { width: min(860px, 100%); }
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.hero img { display: block; image-rendering: auto; }
+.hero-text { display: flex; flex-direction: column; gap: 3px; }
+.hero h1 {
+  font-size: 1.55rem;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.hero .version {
+  margin: 0;
+  font-weight: bold;
+  color: var(--dialog-blue);
+}
+.hero .badge-link { line-height: 0; }
+
+.lede {
+  margin: 0 0 10px;
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.preamble {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  background: var(--button-highlight);
+  box-shadow: var(--border-field);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.hint { margin: 0 0 2px; line-height: 1.5; }
+.hint + .field-row { margin-top: 10px; }
+.or { text-align: center; margin: 12px 0 8px; color: #444; }
+
+/* Checkbox / radio (kept for completeness) */
+input[type="checkbox"], input[type="radio"] {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  margin: 0; background: 0; position: fixed; opacity: 0; border: none;
+}
+input[type="radio"] + label { position: relative; margin-left: var(--radio-total-width); }
+input[type="radio"] + label::before {
+  content: ""; position: absolute; top: 0; left: -18px;
+  display: inline-block; width: var(--radio-width); height: var(--radio-width);
+  background: var(--button-highlight); box-shadow: var(--border-field);
+  margin-right: var(--radio-label-spacing);
+}
+input[type="radio"]:checked + label::after {
+  content: ""; display: block;
+  width: var(--radio-dot-width); height: var(--radio-dot-width);
+  top: var(--radio-dot-top); left: var(--radio-dot-left);
+  position: absolute; background: #000;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 16px; height: 17px; }
+::-webkit-scrollbar-corner { background: var(--button-face); }
+::-webkit-scrollbar-track {
+  background-color: var(--button-highlight);
+  background-image:
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%),
+    linear-gradient(45deg, #c0c0c0 25%, transparent 25%, transparent 75%, #c0c0c0 75%);
+  background-size: 2px 2px;
+  background-position: 0 0, 1px 1px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--button-face);
+  box-shadow: var(--border-raised-outer), var(--border-raised-inner);
+}
+::-webkit-scrollbar-button:vertical:start {
+  height: 17px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17'%3E%3Cpath d='M8 6l4 5H4z' fill='%23000'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:vertical:end {
+  height: 17px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17'%3E%3Cpath d='M8 11L4 6h8z' fill='%23000'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:horizontal:start {
+  width: 16px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17'%3E%3Cpath d='M6 8.5L11 4v9z' fill='%23000'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:horizontal:end {
+  width: 16px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17'%3E%3Cpath d='M10 8.5L5 4v9z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 520px) {
+  .desktop { padding: 12px 6px 24px; }
+  .hero h1 { font-size: 1.15rem; }
+  .status-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="desktop">
+  <div class="window">
+
+    <div class="title-bar">
+      <div class="title-bar-text">WTFPL-BABE Public License (v1.0)</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+
+    <div class="menu-bar">
+      <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+    </div>
+
+    <div class="window-body">
+
+      <div class="hero">
+        <a class="badge-link" href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt">
+          <img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png"
+               alt="License: WTFPL-BABE" height="28">
+        </a>
+        <div class="hero-text">
+          <h1>WTFPL-BABE Public License</h1>
+          <p class="version">Version 1.0 &middot; 2026</p>
+        </div>
+      </div>
+
+      <p class="lede">
+        Derived from the <strong>WTFPL</strong> (<em>Do What The Fuck You Want To Public
+        License</em>), modified by <strong>JavierC</strong> (<code>javiercplus</code>)
+        &lt;<a href="mailto:franckey@javierc.online">franckey@javierc.online</a>&gt; (2026).
+      </p>
+
+      <blockquote class="preamble">
+        Everyone is permitted to copy and distribute verbatim or modified copies of this
+        license document, and changing it is allowed as long as the name is changed
+        (or kept equally epic).
+      </blockquote>
+
+      <fieldset>
+        <legend>How to Use</legend>
+        <p class="hint">
+          Create an exciting file named <code>LICENSE</code> in your repository and paste
+          the following text:
+        </p>
+<pre>            WTFPL-BABE PUBLIC LICENSE
+
+                    Version 1.0, 2026
+
+ Copyright (C) [YEAR] [YOUR NAME OR ALIAS] &lt;[YOUR_WEBSITE_OR_EMAIL]&gt;
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed (or kept equally epic).
+
+
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+  1. THIS COMES WITH NO WARRANTIES.
+  2. IF YOU'RE COOL, GIVE PROPER CREDITS, BABE.
+  3. YOU HAVE PERMISSION TO PRAISE ME IF I MADE SOMETHING GENIUS.
+  4. IF YOU WANT TO SEND ME MONEY OR DONATE, THAT MAKES YOU EVEN COOLER.</pre>
+
+        <div class="field-row" style="margin-top:12px">
+          <a class="btn" href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt">Read the License</a>
+          <a class="btn" href="#badge">Get the Badge</a>
+        </div>
+      </fieldset>
+
+      <fieldset id="badge">
+        <legend>Badge</legend>
+        <p class="hint">
+          Add this to your <code>README.md</code> to show off your license:
+        </p>
+<pre>[![License: WTFPL-BABE](https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png)](https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt)</pre>
+
+        <p class="or">&mdash; or &mdash;</p>
+
+<pre>&lt;a href="https://dl.javierc.online/wtfpl-babe/WTFPL-BABE-READ.txt"&gt;
+  &lt;img src="https://dl.javierc.online/wtfpl-babe/wtfpl-babe-badge.png" alt="License: WTFPL-BABE" height="28"&gt;
+&lt;/a&gt;</pre>
+      </fieldset>
+
+    </div>
+
+    <div class="status-bar">
+      <p class="status-bar-field">WTFPL-BABE v1.0</p>
+      <p class="status-bar-field">No JavaScript</p>
+      <p class="status-bar-field">Styled with 98.css</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
